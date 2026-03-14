@@ -3,6 +3,8 @@ import { motion, AnimatePresence } from 'framer-motion';
 import { ChevronDown, FlaskConical, Brain, AlertTriangle } from 'lucide-react';
 import { ProbabilityRing } from './ProbabilityRing';
 import { cn } from '@/lib/utils';
+import { Link } from 'react-router-dom';
+import { Button } from '@/components/ui/button';
 
 interface ConfirmatoryTest {
   name: string;
@@ -146,6 +148,16 @@ export function ResultCard({ prediction, rank, index }: ResultCardProps) {
                   ))}
                 </div>
               </div>
+
+              {/* View Detailed Dashboard Button */}
+              <div className="pt-4 mt-6 border-t border-border flex justify-end">
+                <Button asChild variant={rank === 1 ? "default" : "secondary"} className="w-full sm:w-auto">
+                   <Link to={`/diagnosis`} state={{ prediction, rank }}>
+                     View Detailed Dashboard
+                   </Link>
+                </Button>
+              </div>
+
             </div>
           </motion.div>
         )}
